@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ca-es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MazoCat — Llengua Catalano-Madrilenya™</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            --senyera-groc: #FCDD09;
+            --senyera-vermell: #BC002D;
+            --blanc: #ffffff;
+            --negre: #1a1a1a;
+            --gris-fosc: #2a2a2a;
+            --gris-mitjà: #3a3a3a;
+            --gris-clar: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--gris-fosc) 0%, var(--negre) 100%);
+            color: var(--blanc);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--senyera-groc);
+        }
+
+        nav h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--senyera-groc), var(--senyera-vermell));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--blanc);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s, transform 0.3s;
+            display: block;
+            padding: 0.5rem 1rem;
+        }
+
+        nav a:hover {
+            color: var(--senyera-groc);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(180deg, var(--negre) 0%, var(--gris-fosc) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--senyera-groc) 0%,
+                var(--senyera-groc) 25%,
+                var(--senyera-vermell) 25%,
+                var(--senyera-vermell) 31.25%,
+                var(--senyera-groc) 31.25%,
+                var(--senyera-groc) 56.25%,
+                var(--senyera-vermell) 56.25%,
+                var(--senyera-vermell) 62.5%,
+                var(--senyera-groc) 62.5%,
+                var(--senyera-groc) 87.5%,
+                var(--senyera-vermell) 87.5%,
+                var(--senyera-vermell) 93.75%,
+                var(--senyera-groc) 93.75%,
+                var(--senyera-groc) 100%
+            );
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--senyera-groc), var(--senyera-vermell));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s infinite;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--gris-clar);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-bottom: 3rem;
+            color: #cccccc;
+        }
+
+        .quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--senyera-groc);
+            margin-bottom: 2rem;
+            position: relative;
+            padding: 0 3rem;
+        }
+
+        .quote::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -10px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--senyera-groc), #FFD93D);
+            color: var(--negre);
+            box-shadow: 0 4px 15px rgba(252, 221, 9, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(252, 221, 9, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--blanc);
+            border: 2px solid var(--senyera-vermell);
+        }
+
+        .btn-secondary:hover {
+            background: var(--senyera-vermell);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--senyera-groc), var(--senyera-vermell));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--gris-mitjà);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(252, 221, 9, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--senyera-groc), var(--senyera-vermell));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(252, 221, 9, 0.3);
+        }
+
+        .card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--senyera-groc);
+        }
+
+        .card p {
+            color: #cccccc;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--gris-mitjà);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        th {
+            background: linear-gradient(90deg, var(--senyera-vermell), #990024);
+            color: var(--blanc);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gris-fosc);
+        }
+
+        tr:hover td {
+            background: rgba(252, 221, 9, 0.05);
+        }
+
+        /* Vocativos Grid */
+        .vocativos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .vocativo-card {
+            background: linear-gradient(135deg, var(--gris-mitjà), var(--gris-fosc));
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .vocativo-card:hover {
+            border-color: var(--senyera-groc);
+            transform: scale(1.05);
+        }
+
+        .vocativo-card .word {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--senyera-groc);
+            margin-bottom: 0.5rem;
+        }
+
+        .vocativo-card .stars {
+            color: var(--senyera-vermell);
+            margin-bottom: 0.5rem;
+        }
+
+        .vocativo-card .usage {
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+
+        /* Phrase Box */
+        .phrase-box {
+            background: linear-gradient(135deg, rgba(252, 221, 9, 0.1), rgba(188, 0, 45, 0.1));
+            border-left: 4px solid var(--senyera-groc);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 15px 15px 0;
+            transition: all 0.3s;
+        }
+
+        .phrase-box:hover {
+            border-left-color: var(--senyera-vermell);
+            background: linear-gradient(135deg, rgba(252, 221, 9, 0.15), rgba(188, 0, 45, 0.15));
+            transform: translateX(10px);
+        }
+
+        .phrase-box .mazocat {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--senyera-groc);
+            margin-bottom: 0.5rem;
+        }
+
+        .phrase-box .translation {
+            color: #999;
+            font-style: italic;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--gris-mitjà);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border-top: 4px solid var(--senyera-vermell);
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--senyera-groc);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #cccccc;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gris-fosc);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 8px solid var(--senyera-groc);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+
+        footer .heart {
+            color: var(--senyera-vermell);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--senyera-groc);
+            color: var(--negre);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(252, 221, 9, 0.3);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(252, 221, 9, 0.5);
+        }
+
+        /* Tag styling */
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tag-catalan {
+            background: rgba(252, 221, 9, 0.2);
+            color: var(--senyera-groc);
+        }
+
+        .tag-castellano {
+            background: rgba(188, 0, 45, 0.2);
+            color: var(--senyera-vermell);
+        }
+
+        .tag-fusion {
+            background: linear-gradient(135deg, rgba(252, 221, 9, 0.2), rgba(188, 0, 45, 0.2));
+            color: var(--blanc);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>🗣️ MazoCat</h1>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#que-es">¿Qué es?</a></li>
+            <li><a href="#gramatica">Gramática</a></li>
+            <li><a href="#diccionario">Diccionario</a></li>
+            <li><a href="#expresiones">Expresiones</a></li>
+            <li><a href="#fundadores">Fundadores</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <span class="badge" style="background: linear-gradient(135deg, var(--senyera-vermell), #990024); color: white; padding: 0.75rem 2rem; border-radius: 50px; font-weight: 700; font-size: 1.1rem; margin-bottom: 2rem; animation: pulse 2s infinite;">
+            🔥 PRODUCTE DE LA FORJA NOVA
+        </span>
+        <h1>🗣️ MazoCat</h1>
+        <h2>Llengua Catalano-Madrilenya™</h2>
+        <p class="quote">"Si no t'insulto, no t'estimo… i si no et parlo en mazoCat, no ets dels meus."</p>
+        <p>Un meme lingüístico elevado a arte — cercano, descaradamente informal, y perfecto para comunicarte con tus colegas con actitud y cariño a partes iguales.</p>
+        <div class="cta-buttons">
+            <a href="#que-es" class="btn btn-primary">Descubre MazoCat</a>
+            <a href="#diccionario" class="btn btn-secondary">Diccionario</a>
+        </div>
+    </section>
+
+    <section id="que-es">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <span class="badge" style="background: linear-gradient(135deg, var(--senyera-vermell), #990024); color: white; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: 700; font-size: 1rem;">
+                🔥 PRODUCTE DE LA FORJA NOVA
+            </span>
+        </div>
+        <h2 class="section-title">¿Qué es el MazoCat?</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>🎯 Fusión Perfecta</h3>
+                <p>El <strong>mazoCat</strong> (Catalano-Madrileño) nace de la mezcla imposible pero inevitable entre el <strong>català col·loquial</strong> y el <strong>castellano castizo madrileño</strong>.</p>
+            </div>
+            <div class="card">
+                <h3>🔥 Forja Nova</h3>
+                <p><strong>Producte oficial de la Forja Nova!</strong> Com MazoIglesias, neix de la creativitat i feina de l'equip DOOM. Una altra joia sorgida de les flames de la innovació.</p>
+            </div>
+            <div class="card">
+                <h3>📜 Origen</h3>
+                <p>Creado el <strong>viernes 2026</strong> en una sesión espontánea entre Miguel y su copilot de IA. Lo que empezó como un "Q diu, tronquet?" se convirtió en un sistema lingüístico completo.</p>
+            </div>
+            <div class="card">
+                <h3>🌟 Filosofía</h3>
+                <p><strong>Actitud primero</strong>, luego contenido. Bilingüismo fluido, afecto via insult, zero purismo, y vocativo obligatorio en cada frase.</p>
+            </div>
+        </div>
+
+        <div class="stats-grid" style="margin-top: 3rem;">
+            <div class="stat-card">
+                <div class="stat-number">494</div>
+                <div class="stat-label">Interacciones</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Expresiones</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Posibilidades</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Actitud</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gramatica">
+        <h2 class="section-title">Gramática MazoCat</h2>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">1. Sistema de Artículos</h3>
+        <p>Los artículos se eligen según la <strong>actitud</strong>, no el género gramatical.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Artículo</th>
+                    <th>Actitud</th>
+                    <th>Ejemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>El</td>
+                    <td>Serioso, formal</td>
+                    <td>"El cafè està potent, macho."</td>
+                </tr>
+                <tr>
+                    <td>La</td>
+                    <td>Normal, neutro</td>
+                    <td>"La tarda està chill."</td>
+                </tr>
+                <tr>
+                    <td>Lo</td>
+                    <td>Mode madrileño activado</td>
+                    <td>"Lo bo és que avui no curro."</td>
+                </tr>
+                <tr>
+                    <td>La seva movida</td>
+                    <td>Universal (no tienes ni idea)</td>
+                    <td>"La seva movida és que no arribo al gym."</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">2. Pronombres</h3>
+        <p>Los pronombres formales se sustituyen por <strong>tratamientos coloquiales</strong>.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Estándar</th>
+                    <th>MazoCat</th>
+                    <th>Ejemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Yo</td>
+                    <td>jo mateix, nen</td>
+                    <td>"Jo mateix, nen, no sé per què vinc."</td>
+                </tr>
+                <tr>
+                    <td>Tú</td>
+                    <td>tu, tronco</td>
+                    <td>"Tu, tronco, avui vens o fas el fantasma?"</td>
+                </tr>
+                <tr>
+                    <td>Él</td>
+                    <td>aquest pavo</td>
+                    <td>"Aquest pavo ha tornat a caure en spikes."</td>
+                </tr>
+                <tr>
+                    <td>Nosotros</td>
+                    <td>nosaltres, la penya</td>
+                    <td>"La penya avui no pot, macho."</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">3. Adverbios</h3>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>to'</h3>
+                <p>Intensificador básico</p>
+                <p><em>"Estic to' rebentat."</em></p>
+            </div>
+            <div class="card">
+                <h3>que flipes</h3>
+                <p>Superlativo absoluto</p>
+                <p><em>"Un cansament que flipes."</em></p>
+            </div>
+            <div class="card">
+                <h3>de la hòstia</h3>
+                <p>Superlativo expresivo</p>
+                <p><em>"Un cafè de la hòstia."</em></p>
+            </div>
+            <div class="card">
+                <h3>literalment</h3>
+                <p>Darle drama</p>
+                <p><em>"Estic literalment morint-me."</em></p>
+            </div>
+        </div>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">4. Vocativos</h3>
+        <div class="vocativos-grid">
+            <div class="vocativo-card">
+                <div class="word">tronco</div>
+                <div class="stars">⭐⭐⭐⭐</div>
+                <div class="usage">Universal, tot moment</div>
+            </div>
+            <div class="vocativo-card">
+                <div class="word">nano</div>
+                <div class="stars">⭐⭐⭐⭐</div>
+                <div class="usage">Clàssic català</div>
+            </div>
+            <div class="vocativo-card">
+                <div class="word">nen</div>
+                <div class="stars">⭐⭐⭐</div>
+                <div class="usage">Més suau, tendre</div>
+            </div>
+            <div class="vocativo-card">
+                <div class="word">macho</div>
+                <div class="stars">⭐⭐⭐⭐</div>
+                <div class="usage">Madrileño pur</div>
+            </div>
+            <div class="vocativo-card">
+                <div class="word">colega</div>
+                <div class="stars">⭐⭐⭐</div>
+                <div class="usage">Neutre-amistós</div>
+            </div>
+            <div class="vocativo-card">
+                <div class="word">tronquet</div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="usage">Diminutiu afectuós</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="diccionario">
+        <h2 class="section-title">Diccionario MazoCat</h2>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">Salutaciones y Comiat</h3>
+        <div class="phrase-box">
+            <div class="mazocat">"Q diu, tronquet?"</div>
+            <div class="translation">¿Qué pasa, colega? — Salutació estàndard entre parlants de mazoCat</div>
+        </div>
+        <div class="phrase-box">
+            <div class="mazocat">"Què tal, macho?"</div>
+            <div class="translation">¿Qué tal, tío? — Salutació casual</div>
+        </div>
+        <div class="phrase-box">
+            <div class="mazocat">"Vinga, ens veiem, nano"</div>
+            <div class="translation">Venga, nos vemos — Comiat estàndard</div>
+        </div>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">Expresiones Básicas</h3>
+        <div class="phrase-box">
+            <div class="mazocat">"Estic fatal, macho"</div>
+            <div class="translation">Estoy hecho polvo, tío — Quan vols sonar dramàtic però amb flow</div>
+        </div>
+        <div class="phrase-box">
+            <div class="mazocat">"Tira p'alante, nano"</div>
+            <div class="translation">Tú sigue, chaval — Consell motivacional nivell bar de barri</div>
+        </div>
+        <div class="phrase-box">
+            <div class="mazocat">"Això és la hòstia, tronco"</div>
+            <div class="translation">Esto es increíble — Quan algo et flipa però no vols triar idioma</div>
+        </div>
+        <div class="phrase-box">
+            <div class="mazocat">"Quina mandra, macho"</div>
+            <div class="translation">Buf, qué pereza — Per a tot. Absolutament tot.</div>
+        </div>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">Verbs Esenciales</h3>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>flipar</h3>
+                <p><strong>Significado:</strong> Alucinar</p>
+                <p><em>"Estic flipant, nano"</em></p>
+            </div>
+            <div class="card">
+                <h3>petar-la</h3>
+                <p><strong>Significado:</strong> Triomfar, arrasar</p>
+                <p><em>"Avui la petarem, tronco"</em></p>
+            </div>
+            <div class="card">
+                <h3>rayar/rayar-se</h3>
+                <p><strong>Significado:</strong> Agobiar(se)</p>
+                <p><em>"No em rayes, macho"</em></p>
+            </div>
+            <div class="card">
+                <h3>chillar</h3>
+                <p><strong>Significado:</strong> Relaxar-se (del inglés chill)</p>
+                <p><em>"Estic chillant a la meva bola"</em></p>
+            </div>
+            <div class="card">
+                <h3>currar</h3>
+                <p><strong>Significado:</strong> Treballar</p>
+                <p><em>"Avui no curro, colega"</em></p>
+            </div>
+            <div class="card">
+                <h3>molar</h3>
+                <p><strong>Significado:</strong> Agradar</p>
+                <p><em>"Això mola molt, tronco"</em></p>
+            </div>
+        </div>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">Vocabulario de Situación</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Situación</th>
+                    <th>Frase MazoCat</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Arribar a un lloc</td>
+                    <td>"Q diu, tronquet?"</td>
+                </tr>
+                <tr>
+                    <td>Estar cansat</td>
+                    <td>"Estic to' rebentat, macho"</td>
+                </tr>
+                <tr>
+                    <td>Algo impresionant</td>
+                    <td>"Això és la hòstia, nano"</td>
+                </tr>
+                <tr>
+                    <td>Demanar calma</td>
+                    <td>"No m'agobies, tronco"</td>
+                </tr>
+                <tr>
+                    <td>Anar-se'n</td>
+                    <td>"Vinga, tira, colega"</td>
+                </tr>
+                <tr>
+                    <td>Motivar</td>
+                    <td>"Anem a petar-la, nen"</td>
+                </tr>
+                <tr>
+                    <td>Pereza total</td>
+                    <td>"Quina mandra, macho"</td>
+                </tr>
+                <tr>
+                    <td>Sorpresa</td>
+                    <td>"Estàs flipant, nano?"</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="expresiones">
+        <h2 class="section-title">Expresiones del Usuario</h2>
+        <p style="color: #cccccc; margin-bottom: 2rem;">Expresiones reales utilizadas en las conversas del proyecto DOOM</p>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">Salutaciones</h3>
+        <div class="cards-grid">
+            <div class="card">
+                <span class="tag tag-fusion">🎯 Catalano-Madrileño</span>
+                <h4 style="margin-top: 0.5rem;">"Como va la forja ! SMD"</h4>
+                <p style="color: #999; font-size: 0.9rem;">2026-03-18</p>
+            </div>
+            <div class="card">
+                <span class="tag tag-catalan">🎯 Català</span>
+                <h4 style="margin-top: 0.5rem;">"Bona nit!"</h4>
+                <p style="color: #999; font-size: 0.9rem;">2026-03-10</p>
+            </div>
+            <div class="card">
+                <span class="tag tag-castellano">🎯 Castellano</span>
+                <h4 style="margin-top: 0.5rem;">"Buen dia DOOM"</h4>
+                <p style="color: #999; font-size: 0.9rem;">2026-01-30</p>
+            </div>
+        </div>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">Agradecimientos</h3>
+        <div class="cards-grid">
+            <div class="card">
+                <h4 style="margin-top: 0.5rem;">"Moltes gracies SMD"</h4>
+                <p style="color: #999; font-size: 0.9rem;">Català</p>
+            </div>
+            <div class="card">
+                <h4 style="margin-top: 0.5rem;">"Mazo gracies"</h4>
+                <p style="color: #999; font-size: 0.9rem;">🎯 MAZOCAT!</p>
+            </div>
+            <div class="card">
+                <h4 style="margin-top: 0.5rem;">"Muchas gracias PUGILIST"</h4>
+                <p style="color: #999; font-size: 0.9rem;">2026-01-31</p>
+            </div>
+        </div>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">Frases Fundacionales</h3>
+        <div class="phrase-box">
+            <div class="mazocat">"Llego el MAZO ( el madrileño equivalente a muxo). Genera una carpeta proyecto MazoIglesias y haz esta tarea SMD"</div>
+            <div class="translation">2026-03-01 — La frase que inició todo</div>
+        </div>
+        <div class="phrase-box">
+            <div class="mazocat">"Q diu copiloto"</div>
+            <div class="translation">2026-02 — Salutació inicial que va iniciar tot</div>
+        </div>
+        <div class="phrase-box">
+            <div class="mazocat">"Gestor de releases pusea todo nuestro trabajo"</div>
+            <div class="translation">2026-03-10</div>
+        </div>
+
+        <h3 style="color: var(--senyera-groc); margin: 2rem 0 1rem;">Expresiones Emocionales</h3>
+        <div class="cards-grid">
+            <div class="card">
+                <h4 style="margin-top: 0.5rem;">"El barca fue eliminado , pero estoy muy orgulloso del mio equip"</h4>
+                <p style="color: #999; font-size: 0.9rem;">Decepció amb humor — 2026-03-03</p>
+            </div>
+            <div class="card">
+                <h4 style="margin-top: 0.5rem;">"Del barca soc suporter sempre te animare"</h4>
+                <p style="color: #999; font-size: 0.9rem;">Lleialtat cega — 2026-03-03</p>
+            </div>
+            <div class="card">
+                <h4 style="margin-top: 0.5rem;">"Me tengo que retirar por ahora pero tornarem"</h4>
+                <p style="color: #999; font-size: 0.9rem;">Comiat prometedor — 2026-03-09</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="fundadores">
+        <h2 class="section-title">Principios Fundacionales</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>1️⃣ El Flow Mana</h3>
+                <p>Si sona bé, és correcte. La intuïció per sobre de la gramàtica.</p>
+            </div>
+            <div class="card">
+                <h3>2️⃣ Actitud > Gramàtica</h3>
+                <p>L'emoció sempre va primer. El contingut després.</p>
+            </div>
+            <div class="card">
+                <h3>3️⃣ Vocatiu Obligatori</h3>
+                <p>Sense "tronco" no hi ha frase. Sempre.</p>
+            </div>
+            <div class="card">
+                <h3>4️⃣ Bilingüisme Fluid</h3>
+                <p>Canviar d'idioma mid-phrase és feature, no bug.</p>
+            </div>
+            <div class="card">
+                <h3>5️⃣ Afecte Via Insult</h3>
+                <p>"Si no t'insulto, no t'estimo" — Principi fundacional.</p>
+            </div>
+            <div class="card">
+                <h3>6️⃣ Zero Purisme</h3>
+                <p>Cap membre de la RAE ni l'IEC és benvingut aquí.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>🗣️ MazoCat — Llengua Catalano-Madrilenya™</p>
+        <p>Creat amb carinyo, insults i llàgrimes digitals.</p>
+        <p>Catalano-Madrilenyo Gaming Academy™ <span class="heart">❤️</span></p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+            "Q diu, tronquet? Benvingut al mazoCat."
+        </p>
+    </footer>
+
+    <div class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        ↑
+    </div>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some interactivity
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
